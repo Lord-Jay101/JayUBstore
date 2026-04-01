@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../Shop/shop.css">
+  <link rel="stylesheet" href="cart.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>CART — URBAN THREADZ</title>
+</head>
+
+<body>
+
+  <!-- NABAR -->
+  <nav>
+    <a href="../Shop/shop.html" class="logo" aria-label="Urban Threadz shop">
+      <h1>Urban Threadz</h1>
+    </a>
+
+    <section class="user">
+      <a href="../Login/login.html" class="user-account-link" aria-label="Account">
+        <span id="nav-user-name" class="nav-user-name" hidden></span>
+        <i class="material-icons search-icon">account_circle</i>
+      </a>
+      <a href="../Login/login.html" id="nav-sign-in" class="nav-sign-in">Sign in</a>
+      <button type="button" id="nav-sign-out" class="nav-sign-out" hidden>
+        Sign out
+      </button>
+      <a href="cart.html" aria-label="Go to cart">
+        <i class="material-icons mic-icon">shopping_cart</i>
+      </a>
+    </section>
+  </nav>
+
+  <!-- CART CONTENT -->
+  <main class="shop-page">
+    <section class="shop-content cart-panel">
+      <h1>Your cart</h1>
+      <p>Review your items before checkout.</p>
+
+      <div id="cart-items" class="cart-items" role="region" aria-label="Cart items">
+        <p class="cart-empty">Your cart is empty.</p>
+      </div>
+
+      <footer class="cart-footer">
+        <p class="cart-total-line">Total: <span id="cart-total">R0.00</span></p>
+        <div class="cart-footer-actions">
+          <a href="../Shop/shop.html" class="cart-continue">Continue shopping</a>
+          <button type="button" id="cart-checkout" class="cart-checkout" disabled>
+            Checkout
+          </button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Contact us</a></li>
+    </ul>
+    <p>&copy; 2026 URBAN THREADZ</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="../Login/nav-user.js"></script>
+</body>
+
+</html>

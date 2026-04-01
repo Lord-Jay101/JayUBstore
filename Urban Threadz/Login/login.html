@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>SIGN-IN </title>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html" class="logo" aria-label="Urban Threadz home">
+      <h1>Urban Threadz</h1>
+    </a>
+
+    <section class="user">
+      <a href="login.html" class="user-account-link" aria-label="Account">
+        <span id="nav-user-name" class="nav-user-name" hidden></span>
+        <i class="material-icons search-icon">account_circle</i>
+      </a>
+
+      <a href="login.html" id="nav-sign-in" class="nav-sign-in">Sign in</a>
+
+      <button type="button" id="nav-sign-out" class="nav-sign-out" hidden>
+        Sign out
+      </button>
+
+      <a href="../Cart/cart.html" aria-label="Go to cart">
+        <i class="material-icons mic-icon">shopping_cart</i>
+      </a>
+    </section>
+  </nav>
+
+  <!-- SIGN-IN FORM -->
+  <section class="login-wrapper">
+    <section class="login-box">
+
+      <h2>Sign in</h2>
+      <p class="subtitle">to continue to Urban Threadz Store</p>
+
+      <form id="signin-form">
+        <input id="signin-email" type="email" placeholder="Email or phone" required />
+        <input id="signin-password" type="password" placeholder="Enter your password" required />
+
+        <a href="#" class="forgot">Forgot password?</a>
+
+        <button type="submit">Next</button>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <input id="signup-fullname" type="text" placeholder="Full name" required />
+        <input id="signup-username" type="text" placeholder="Username" required />
+        <input id="signup-email" type="email" placeholder="Email address" required />
+        <input id="signup-password" type="password" placeholder="Create a password" minlength="6" required />
+        <input id="signup-confirm-password" type="password" placeholder="Confirm your password" minlength="6"
+          required />
+        <button type="submit">Create account</button>
+      </form>
+
+      <p id="auth-message" class="auth-message"></p>
+
+      <p class="signup">
+        <span id="signup-text">Don't have an account?</span> <a id="toggle-signup" href="#">Sign up</a>
+      </p>
+
+    </section>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script type="module">
+    import { signUp, signIn } from "./auth.js";
+
+    const heading = document.querySelector("h2");
+    const subtitle = document.querySelector(".subtitle");
+    const signinForm = document.getElementById("signin-form");
+    const signupForm = document.getElementById("signup-form");
+    const toggleSignup = document.getElementById("toggle-signup");
+    const signupText = document.getElementById("signup-text");
+    const message = document.getElementById("auth-message");
+    const forgotLink = document.querySelector(".forgot");
+
+    let isSignUpMode = false;
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.classList.remove("error", "success");
+      if (type) {
+        message.classList.add(type);
+      }
+    }
+
+    function setMode(signUpMode) {
+      isSignUpMode = signUpMode;
+      signinForm.classList.toggle("hidden", signUpMode);
+      signupForm.classList.toggle("hidden", !signUpMode);
+      forgotLink.classList.toggle("hidden", signUpMode);
+      heading.textContent = signUpMode ? "Sign up" : "Sign in";
+      subtitle.textContent = signUpMode
+        ? "create your Urban Threadz account"
+        : "to continue to Urban Threadz Store";
+      signupText.textContent = signUpMode
+        ? "Already have an account?"
+        : "Don't have an account?";
+      toggleSignup.textContent = signUpMode ? "Sign in" : "Sign up";
+      showMessage("", "");
+    }
+
+    toggleSignup.addEventListener("click", (event) => {
+      event.preventDefault();
+      setMode(!isSignUpMode);
+    });
+
+    signinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const password = document.getElementById("signin-password").value;
+
+      try {
+        await signIn(email, password);
+        window.location.href = "../Shop/shop.html";
+      } catch (error) {
+        showMessage(
+          error.message || "Could not sign in. Check your email and password.",
+          "error"
+        );
+      }
+    });
+
+    signupForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = document.getElementById("signup-email").value.trim();
+      const username = document.getElementById("signup-username").value.trim();
+      const password = document.getElementById("signup-password").value;
+      const confirmPassword = document.getElementById("signup-confirm-password").value;
+
+      if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+      }
+
+      try {
+        await signUp(email, password, username);
+        showMessage("Account created successfully. You can now sign in.", "success");
+        signupForm.reset();
+        setMode(false);
+      } catch (error) {
+        showMessage(error.message || "Could not create account. Please try again.", "error");
+      }
+    });
+  </script>
+  <script type="module" src="nav-user.js"></script>
+</body>
+
+</html>

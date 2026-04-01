@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="shop.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>SHOP - URBAN THREADZ</title>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="../index.html" class="logo" alt="Urban Threadz home">
+      <h1>Urban Threadz</h1>
+    </a>
+
+    <section class="user">
+      <a href="../Login/login.html" class="user-account-link" alt="Account">
+        <span id="nav-user-name" class="nav-user-name" hidden></span>
+        <i class="material-icons search-icon">account_circle</i>
+      </a>
+      <a href="../Login/login.html" id="nav-sign-in" class="nav-sign-in">Sign in</a>
+      <button type="button" id="nav-sign-out" class="nav-sign-out" hidden>
+        Sign out
+      </button>
+      <a href="../Cart/cart.html" alt="Go to cart">
+        <i class="material-icons mic-icon">shopping_cart</i>
+      </a>
+    </section>
+  </nav>
+
+  <!-- MAIN SHOP CONTENT -->
+  <main class="shop-page">
+    <section class="shop-content">
+
+      <h1>Urban Threadz Vault</h1>
+      <p>Browse the latest streetwear drops.</p>
+
+      <div class="shop-search" role="search">
+        <i class="material-icons shop-search-icon" aria-hidden="true">search</i>
+        <input type="search" id="shop-search-input" placeholder="Search products..." alt="Search products"
+          autocomplete="off" />
+      </div>
+
+      <section class="shop-layout">
+        <aside class="category-sidebar">
+          <h2>Categories</h2>
+          <ul>
+            <li><a href="#" class="category-link is-active" data-category="all">All</a></li>
+            <li><a href="#" class="category-link" data-category="sneakers">Sneakers</a></li>
+            <li><a href="#" class="category-link" data-category="hoodies">Hoodies</a></li>
+            <li><a href="#" class="category-link" data-category="t-shirts">T-shirts</a></li>
+            <li><a href="#" class="category-link" data-category="accessories">Accessories</a></li>
+          </ul>
+        </aside>
+
+        <div id="products" class="products"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Team</a></li>
+      <li><a href="#">Contact us</a></li>
+    </ul>
+    <p>&copy; 2026 URBAN THREADZ</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="shop.js"></script>
+  <script type="module" src="../Login/nav-user.js"></script>
+</body>
+
+</html>
